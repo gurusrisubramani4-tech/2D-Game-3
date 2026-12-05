@@ -1,5 +1,61 @@
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
-:root{--bg:#070b16;--panel:#0d1424;--line:#1b2b43;--cyan:#31e6e6;--green:#8bffb0;--muted:#8191a9;--white:#eaf4ff;--pink:#ff4f88;--purple:#a98cff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#132541 0%,var(--bg) 55%);color:var(--white);font-family:'Chakra Petch',sans-serif}
-button{font:inherit}button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.accent{color:var(--cyan)}.eyebrow,.card-label,.panel-heading,.system-state,.game-footer,.bottomline,.stat small,.level-chip small,.mission-tag{font-family:'Space Mono',monospace;letter-spacing:1px}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg: #050816;
+  --panel: #0a1022;
+  --panel2: #0d1830;
+  --line: #1a3150;
+  --cyan: #00f5ff;
+  --blue: #287bff;
+  --purple: #a855f7;
+  --pink: #ff386b;
+  --green: #6dff9a;
+  --white: #eafaff;
+  --muted: #8095b5;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 50% -20%, #172b55 0%, transparent 55%),
+    radial-gradient(circle at 90% 80%, #160d35 0%, transparent 35%),
+    var(--bg);
+  font-family: 'Rajdhani', sans-serif;
+}
+
+button { font: inherit; }
+
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.accent, .cyan { color: var(--cyan); }
+.green { color: var(--green); }
+
+.eyebrow, .card-label, .panel-heading,
+.system-state, .game-footer, .bottomline,
+.stat small, .level-chip small, .mission-tag {
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 1.2px;
+}
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(0,245,255,.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,.13) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
