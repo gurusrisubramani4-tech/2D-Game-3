@@ -1,33 +1,40 @@
-# G0470 — Cyber Maze (Expanded Project)
+# G0470 - Cyber Maze
 
-A modular, browser-playable 2D HTML5 Canvas stealth maze game.
+A 2D cyber stealth maze game built using HTML5 Canvas, CSS and JavaScript ES Modules.
 
-## Run in VS Code
-1. Extract `G0470_Cyber_Maze_Pro.zip`.
-2. Open the extracted folder in Visual Studio Code.
-3. Open `index.html` with **Live Server**.
-4. Do not open the HTML through `file://` because this project uses JavaScript modules.
+## Features
+
+- Two playable levels
+- Player movement with WASD and arrow keys
+- Security AI patrol enemies
+- Data collection objective
+- Extraction gate
+- Score and timer HUD
+- Detection alert system
+- Win and lose screens
+- Restart functionality
+- Responsive interface
+- Generated sound effects
+
+## How to Run
+
+1. Open this folder in Visual Studio Code.
+2. Install the Live Server extension if it is not installed.
+3. Right-click `index.html`.
+4. Select `Open with Live Server`.
+5. Play in your browser.
 
 ## Controls
-- Move: `W A S D` or arrow keys
-- Mobile: on-screen directional controls
-- Restart: **RESTART LEVEL**
 
-## Gameplay
-- Two playable levels with different patrol patterns.
-- Collect the green data core, then reach the violet exit.
-- Avoid pink detection programs.
-- Score, timer, alert status, restart, win/lose overlays.
-- Procedural sound effects using Web Audio API.
+- W / Arrow Up: Move up
+- A / Arrow Left: Move left
+- S / Arrow Down: Move down
+- D / Arrow Right: Move right
 
-## Project structure
-- `assets/` — icons, optional images and audio asset notes
-- `css/` — base, layout, component and responsive styles
-- `js/core/` — game controller and canvas renderer
-- `js/entities/` — player and detection AI classes
-- `js/levels/` — level layouts and patrol routes
-- `js/systems/` — input, collision, timer, audio and drawing utilities
-- `js/ui/` — HUD and overlay management
-- `index.html` — entry point
+## Technology
 
-No npm install or build step is required.
+- HTML5
+- CSS3
+- JavaScript ES Modules
+- HTML Canvas API
+- Web Audio API
