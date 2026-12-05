@@ -1,0 +1,1 @@
+Place optional sprite sheets or background artwork in this folder. The current game draws its maze and characters with Canvas shapes.

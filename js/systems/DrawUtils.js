@@ -1,0 +1,6 @@
+const T=40;
+export function drawWall(c,x,y){c.fillStyle='#14253a';c.fillRect(x*T+1,y*T+1,T-2,T-2);c.strokeStyle='#24435b';c.strokeRect(x*T+5,y*T+5,T-10,T-10);c.fillStyle='rgba(49,230,230,.13)';c.fillRect(x*T+5,y*T+5,3,3);}
+export function drawCore(c,p){c.save();c.translate(p.x*T+20,p.y*T+20);c.rotate(Math.PI/4);c.shadowBlur=17;c.shadowColor='#8bffb0';c.fillStyle='#8bffb0';c.fillRect(-7,-7,14,14);c.restore();}
+export function drawExit(c,p){c.save();c.shadowBlur=18;c.shadowColor='#a98cff';c.strokeStyle='#a98cff';c.lineWidth=3;c.beginPath();c.arc(p.x*T+20,p.y*T+20,12+Math.sin(Date.now()/250)*2,0,Math.PI*2);c.stroke();c.restore();c.fillStyle='#bba6ff';c.font='10px monospace';c.textAlign='center';c.fillText('EXIT',p.x*T+20,p.y*T+36);}
+export function drawPlayer(c,p){c.save();c.shadowBlur=18;c.shadowColor='#31e6e6';c.fillStyle='#31e6e6';c.beginPath();c.roundRect(p.x*T+10,p.y*T+10,20,20,5);c.fill();c.fillStyle='#07323b';c.fillRect(p.x*T+15,p.y*T+15,10,10);c.restore();}
+export function drawGuard(c,g){c.save();c.shadowBlur=18;c.shadowColor='#ff4f88';c.fillStyle='#ff4f88';c.beginPath();c.arc(g.x*T+20,g.y*T+20,10,0,Math.PI*2);c.fill();c.fillStyle='#250d20';c.beginPath();c.arc(g.x*T+20,g.y*T+20,4,0,Math.PI*2);c.fill();c.restore();}

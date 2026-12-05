@@ -1,0 +1,1 @@
+Sound effects are generated with the Web Audio API in js/systems/AudioManager.js; no external audio files are required.

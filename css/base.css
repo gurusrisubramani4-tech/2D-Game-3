@@ -1,0 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+:root{--bg:#070b16;--panel:#0d1424;--line:#1b2b43;--cyan:#31e6e6;--green:#8bffb0;--muted:#8191a9;--white:#eaf4ff;--pink:#ff4f88;--purple:#a98cff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#132541 0%,var(--bg) 55%);color:var(--white);font-family:'Chakra Petch',sans-serif}
+button{font:inherit}button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.accent{color:var(--cyan)}.eyebrow,.card-label,.panel-heading,.system-state,.game-footer,.bottomline,.stat small,.level-chip small,.mission-tag{font-family:'Space Mono',monospace;letter-spacing:1px}
