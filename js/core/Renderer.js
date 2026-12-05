@@ -1,16 +1,82 @@
-import { drawWall, drawCore, drawExit, drawPlayer, drawGuard } from '../systems/DrawUtils.js';
-const TILE=40,COLS=18,ROWS=12;
+import {
+  drawWall,
+  drawCore,
+  drawExit,
+  drawPlayer,
+  drawGuard
+} from '../systems/DrawUtils.js';
+
+const TILE = 40;
+const COLS = 18;
+const ROWS = 12;
+
 export class Renderer {
-  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');}
-  draw(game){
-    const c=this.ctx;c.clearRect(0,0,this.canvas.width,this.canvas.height);c.fillStyle='#080f1c';c.fillRect(0,0,720,480);
-    c.strokeStyle='rgba(54,91,125,.12)';
-    for(let x=0;x<=COLS;x++){c.beginPath();c.moveTo(x*TILE,0);c.lineTo(x*TILE,480);c.stroke();}
-    for(let y=0;y<=ROWS;y++){c.beginPath();c.moveTo(0,y*TILE);c.lineTo(720,y*TILE);c.stroke();}
-    game.map.forEach((row,y)=>row.forEach((v,x)=>{if(v==='#')drawWall(c,x,y);}));
-    drawExit(c,game.exit);
-    if(!game.state.dataCollected)drawCore(c,game.data);
-    if(game.state.level===1)game.guards.forEach(g=>{c.fillStyle='rgba(255,79,136,.075)';c.fillRect(g.next.x*TILE+3,g.next.y*TILE+3,34,34);});
-    game.guards.forEach(g=>drawGuard(c,g));drawPlayer(c,game.player);
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+  }
+
+  draw(game) {
+    const ctx = this.ctx;
+    const time = Date.now();
+
+    ctx.clearRect(0, 0, 720, 480);
+
+    const bg = ctx.createLinearGradient(0, 0, 720, 480);
+    bg.addColorStop(0, '#07162a');
+    bg.addColorStop(1, '#08091b');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 720, 480);
+
+    // Digital grid
+    ctx.strokeStyle = 'rgba(0,245,255,.09)';
+    ctx.lineWidth = 1;
+
+    for (let x = 0; x <= COLS; x++) {
+      ctx.beginPath();
+      ctx.moveTo(x * TILE, 0);
+      ctx.lineTo(x * TILE, 480);
+      ctx.stroke();
+    }
+
+    for (let y = 0; y <= ROWS; y++) {
+      ctx.beginPath();
+      ctx.moveTo(0, y * TILE);
+      ctx.lineTo(720, y * TILE);
+      ctx.stroke();
+    }
+
+    // Maze walls
+    game.map.forEach((row, y) => {
+      row.forEach((cell, x) => {
+        if (cell === '#') drawWall(ctx, x, y);
+      });
+    });
+
+    // Decorative scan line
+    const scanY = (time / 18) % 480;
+    const scan = ctx.createLinearGradient(0, scanY - 20, 0, scanY + 20);
+    scan.addColorStop(0, 'rgba(0,245,255,0)');
+    scan.addColorStop(.5, 'rgba(0,245,255,.08)');
+    scan.addColorStop(1, 'rgba(0,245,255,0)');
+    ctx.fillStyle = scan;
+    ctx.fillRect(0, scanY - 20, 720, 40);
+
+    drawExit(ctx, game.exit, game.state.dataCollected);
+
+    if (!game.state.dataCollected) {
+      drawCore(ctx, game.data, time);
+    }
+
+    game.guards.forEach(guard => {
+      drawGuard(ctx, guard, time);
+    });
+
+    drawPlayer(ctx, game.player, time);
+
+    // Canvas border glow
+    ctx.strokeStyle = 'rgba(0,245,255,.25)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, 718, 478);
   }
 }
