@@ -8,10 +8,21 @@ const canvas = document.querySelector('#gameCanvas');
 const hud = new HUD();
 const overlay = new Overlay();
 const audio = new AudioManager();
+
 const game = new Game({ canvas, hud, overlay, audio });
-const input = new InputController(direction => game.move(direction));
+new InputController(direction => game.move(direction));
+
+document.querySelector('#restartBtn').addEventListener('click', () => {
+  game.restart();
+});
 
 document.addEventListener('cyber:start', () => game.start());
-document.querySelector('#restartBtn').addEventListener('click', () => game.restart());
+
 game.loadLevel(0);
-hud.update(game.state);
+
+function animationLoop() {
+  game.renderer.draw(game);
+  requestAnimationFrame(animationLoop);
+}
+
+animationLoop();
