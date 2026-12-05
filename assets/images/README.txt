@@ -1,1 +1,6 @@
-Place optional sprite sheets or background artwork in this folder. The current game draws its maze and characters with Canvas shapes.
+G0470 CYBER MAZE - IMAGE ASSETS
+
+The game currently draws its player, walls, security AI,
+data core and extraction gate using JavaScript Canvas.
+
+No external image files are required.
