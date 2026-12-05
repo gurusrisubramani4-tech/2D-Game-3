@@ -1,9 +1,169 @@
-.app-shell{max-width:1200px;margin:auto;padding:26px 34px 18px}.topbar{height:45px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #17243a;padding-bottom:17px}
-.brand{display:flex;align-items:center;gap:11px;color:var(--white);text-decoration:none;font-weight:700;letter-spacing:2px;font-size:17px}.brand-icon{width:29px;height:29px}
-.mission-tag{font-size:10px;color:#8292aa}.mission-tag b{color:var(--cyan);margin-left:9px}.live-dot,.status-led{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:9px}
-.intro{display:flex;align-items:end;justify-content:space-between;padding:29px 0 24px}.eyebrow{font-size:10px;color:var(--cyan);margin:0 0 9px}h1{font-size:clamp(32px,5vw,48px);line-height:1;margin:0;font-weight:700;letter-spacing:-1px}h1 span{color:var(--cyan)}.subhead{font-size:14px;color:#94a3b8;margin:12px 0 0;max-width:620px;line-height:1.5}.level-chip{border:1px solid #28445b;padding:9px 15px;text-align:right;background:#0b1726}.level-chip small{display:block;color:var(--muted);font-size:9px}.level-chip strong{font-family:'Space Mono',monospace;color:var(--cyan);font-size:18px}
-.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:17px}.game-panel,.stats-card,.intel-card,.tip-card{background:linear-gradient(145deg,#0d1728,#0a1120);border:1px solid var(--line);border-radius:5px}.game-panel{overflow:hidden}.panel-heading{height:43px;padding:0 16px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#b7c8da;border-bottom:1px solid var(--line)}.system-state{color:var(--green);font-size:9px}
-.canvas-wrap{position:relative;background:#080f1c;line-height:0}canvas{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain}.game-footer{min-height:42px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);font-size:9px;color:#8292a9;flex-wrap:wrap}
-.side-panel{display:flex;flex-direction:column;gap:12px}.stats-card,.intel-card{padding:16px}.card-label{font-size:9px;color:#8495ac;margin:0 0 16px}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 9px}.stat small{display:block;color:#71829b;font-size:8px;margin-bottom:5px}.stat strong{font-family:'Space Mono',monospace;font-size:19px;letter-spacing:1px}.progress-track{height:3px;background:#1a2940;margin-top:18px}.progress-track div{height:100%;width:0;background:var(--cyan);box-shadow:0 0 8px var(--cyan);transition:width .2s}
-.intel-row{display:flex;align-items:center;gap:12px;margin:14px 0}.intel-row b{display:block;font-size:11px;letter-spacing:.6px}.intel-row small{display:block;color:#7f90a7;font-size:10px;margin-top:2px}
-.bottomline{display:flex;justify-content:space-between;margin-top:24px;padding-top:13px;border-top:1px solid #17243a;color:#586a83;font-size:8px}.bottomline b{color:var(--green);margin-left:5px}
+.app-shell {
+  max-width: 1320px;
+  margin: auto;
+  padding: 25px 34px;
+}
+
+.topbar {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  text-decoration: none;
+  font: 800 18px 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+}
+
+.brand-icon { width: 32px; height: 32px; }
+
+.mission-tag {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.mission-tag b { color: var(--cyan); margin-left: 12px; }
+
+.live-dot, .status-led {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 13px var(--green);
+  animation: pulse 1.5s infinite;
+}
+
+.intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 34px 0 27px;
+}
+
+.eyebrow { color: var(--cyan); font-size: 11px; }
+
+h1 {
+  margin: 0;
+  font: 900 clamp(32px, 5vw, 58px)/1.1 'Orbitron', sans-serif;
+  letter-spacing: -2px;
+  text-shadow: 0 0 28px #00f5ff22;
+}
+
+h1 span { color: var(--cyan); }
+
+.subhead {
+  max-width: 650px;
+  color: #a4b5d0;
+  font-size: 17px;
+  margin: 12px 0 0;
+}
+
+.level-chip {
+  min-width: 125px;
+  padding: 12px 18px;
+  text-align: right;
+  background: linear-gradient(135deg, #10233e, #0a1022);
+  border: 1px solid #245174;
+  box-shadow: 0 0 22px #00d9ff12;
+}
+
+.level-chip small { display: block; color: var(--muted); font-size: 9px; }
+.level-chip strong { color: var(--cyan); font: 700 22px 'Orbitron', sans-serif; }
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 285px;
+  gap: 18px;
+}
+
+.game-panel, .stats-card, .intel-card, .tip-card {
+  background: linear-gradient(145deg, #0d1930, #080e1e);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 40px #0005, inset 0 0 25px #00d9ff06;
+}
+
+.game-panel { overflow: hidden; border-radius: 8px; }
+
+.panel-heading {
+  min-height: 46px;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #c6e6ff;
+  font-size: 11px;
+}
+
+.system-state { color: var(--green); font-size: 10px; }
+
+.canvas-wrap {
+  position: relative;
+  background: #050b18;
+  line-height: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  object-fit: contain;
+}
+
+.game-footer {
+  min-height: 45px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.side-panel { display: flex; flex-direction: column; gap: 13px; }
+.stats-card, .intel-card { padding: 17px; border-radius: 7px; }
+.card-label { color: var(--cyan); font-size: 10px; margin: 0 0 18px; }
+
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 19px 10px; }
+.stat small { display: block; color: var(--muted); font-size: 9px; margin-bottom: 5px; }
+.stat strong { font: 700 20px 'Orbitron', sans-serif; }
+
+.progress-track { height: 4px; margin-top: 20px; background: #1a2c48; }
+.progress-track div {
+  width: 0;
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+  transition: width .3s;
+}
+
+.intel-row { display: flex; align-items: center; gap: 13px; margin: 15px 0; }
+.intel-row b { display: block; font: 700 11px 'Orbitron', sans-serif; }
+.intel-row small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+
+.bottomline {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: #637894;
+  font-size: 9px;
+}
+
+.bottomline b { color: var(--green); }
