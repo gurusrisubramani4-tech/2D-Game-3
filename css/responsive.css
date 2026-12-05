@@ -1,2 +1,26 @@
-@media(max-width:850px){.app-shell{padding:18px 16px}.game-layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:1fr 1fr}.secondary-btn{grid-column:1/-1}.tip-card{min-height:90px}.intro{padding-top:23px}}
-@media(max-width:560px){.mission-tag{font-size:8px}.mission-tag b{display:none}.intro{align-items:start}.subhead{font-size:12px}.level-chip{padding:7px 9px}.side-panel{grid-template-columns:1fr}.secondary-btn{grid-column:auto}.touch-controls{display:flex}.game-footer{font-size:8px}.bottomline{font-size:7px}}
+@media (max-width: 900px) {
+  .app-shell { padding: 20px 16px; }
+  .game-layout { grid-template-columns: 1fr; }
+  .side-panel { display: grid; grid-template-columns: 1fr 1fr; }
+  .secondary-btn { grid-column: 1 / -1; }
+  .intro { padding-top: 25px; }
+}
+
+@media (max-width: 600px) {
+  .app-shell { padding: 15px 11px; }
+  .mission-tag { font-size: 8px; }
+  .mission-tag b { display: none; }
+  .brand { font-size: 14px; }
+  .brand-icon { width: 25px; height: 25px; }
+  .intro { align-items: flex-start; gap: 10px; }
+  h1 { font-size: 30px; letter-spacing: -1px; }
+  .subhead { font-size: 14px; }
+  .level-chip { min-width: 95px; padding: 9px; }
+  .level-chip strong { font-size: 16px; }
+  .side-panel { grid-template-columns: 1fr; }
+  .secondary-btn { grid-column: auto; }
+  .touch-controls { display: flex; }
+  .game-footer { font-size: 8px; }
+  .bottomline { font-size: 7px; }
+  canvas { max-height: none; }
+}
