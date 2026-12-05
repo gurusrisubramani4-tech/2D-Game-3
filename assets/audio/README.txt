@@ -1,1 +1,8 @@
-Sound effects are generated with the Web Audio API in js/systems/AudioManager.js; no external audio files are required.
+G0470 CYBER MAZE - AUDIO ASSETS
+
+Game sound effects are generated dynamically through
+the Web Audio API in:
+
+js/systems/AudioManager.js
+
+No external audio files are required.
